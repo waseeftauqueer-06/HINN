@@ -5,6 +5,22 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { AnnouncementService } from './Services/announcement.service';
 import { QuillModule } from 'ngx-quill';
 import Quill from 'quill';
+import QuillBetterTable from 'quill-better-table';
+
+const FontStyle = Quill.import('attributors/style/font') as any;
+const SizeStyle = Quill.import('attributors/style/size') as any;
+const AlignStyle = Quill.import('attributors/style/align') as any;
+const ColorStyle = Quill.import('attributors/style/color') as any;
+const BackgroundStyle = Quill.import('attributors/style/background') as any;
+
+FontStyle.whitelist = null;
+SizeStyle.whitelist = null;
+
+Quill.register(FontStyle, true);
+Quill.register(SizeStyle, true);
+Quill.register(AlignStyle, true);
+Quill.register(ColorStyle, true);
+Quill.register(BackgroundStyle, true);
 
 @Component({
   selector: 'app-root',
@@ -68,8 +84,45 @@ export class AppComponent implements AfterViewInit {
       [{ align: [] }],
       ['link'],
       ['clean']
-    ]
+    ],
+    table: false,
+    'better-table': {},
+    keyboard: {
+      bindings: QuillBetterTable.keyboardBindings
+    },
+    clipboard: {
+      matchVisual: false
+    }
   };
+
+  quillCustomModules = [
+    {
+      path: 'modules/better-table',
+      implementation: QuillBetterTable
+    }
+  ];
+
+  quillFormats = [
+    'header',
+    'bold',
+    'italic',
+    'underline',
+    'color',
+    'background',
+    'list',
+    'align',
+    'link',
+    'font',
+    'size',
+    'table',
+    'table-row',
+    'table-body',
+    'table-col',
+    'table-col-group',
+    'table-cell-line',
+    'table-container',
+    'table-view'
+  ];
 
   previewHtml: SafeHtml = '';
   snippetHtml = '';
@@ -267,6 +320,8 @@ export class AppComponent implements AfterViewInit {
     .ql-align-left { text-align: left; }
     ul { list-style-type: disc; padding-left: 1.5em; margin: 0.5em 0; }
     ol { list-style-type: decimal; padding-left: 1.5em; margin: 0.5em 0; }
+    table { width: 100%; border-collapse: collapse; margin: 0.75em 0; }
+    td, th { border: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
   </style>
 </head>
 <body>

@@ -77,6 +77,8 @@
           (onEditorCreated)="onEditorCreated($event)"
           (onBlur)="onBodyBlur()"
           [modules]="quillConfig"
+          [customModules]="quillCustomModules"
+          [formats]="quillFormats"
           theme="snow"
         ></quill-editor>
         <span class="field-error" *ngIf="bodyError">{{ bodyError }}</span>

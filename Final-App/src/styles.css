@@ -1,4 +1,5 @@
 @import "quill/dist/quill.snow.css";
+@import "quill-better-table/dist/quill-better-table.css";
 
 :root {
     --bg-color: #f3f4f6;
@@ -203,6 +204,19 @@ body {
     min-height: 180px;
     padding: 10px 12px;
     line-height: 1.6;
+}
+
+.quill-editor .ql-editor table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75em 0;
+}
+
+.quill-editor .ql-editor td,
+.quill-editor .ql-editor th {
+    border: 1px solid var(--border-color);
+    padding: 6px 8px;
+    vertical-align: top;
 }
 
 .color-input-wrapper {
