@@ -1,0 +1,137 @@
+<div class="app-container">
+  <header class="card header-card">
+    <div class="header-titles">
+      <h1 class="app-title">HINN+ HTML Content Editor</h1>
+      <p class="app-subtitle">Enterprise Healthcare Portal</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-text" type="button" (click)="cancel()">Cancel</button>
+      <button class="btn btn-text" type="button" (click)="clearAll()">Clear</button>
+      <button class="btn btn-primary" type="button" (click)="save()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        Save & Upload
+      </button>
+    </div>
+  </header>
+
+  <div class="middle-row">
+    <div class="card form-card">
+      <!-- Resize Handle -->
+      <div class="resize-handle" (mousedown)="startResize($event)"></div>
+
+      <div class="form-group">
+        <label class="form-label">Main Title <span class="required">*</span></label>
+        <input
+          type="text"
+          class="form-input"
+          [class.input-error]="titleError"
+          [(ngModel)]="mainTitle"
+          (input)="onTextInput()"
+          (blur)="onTitleBlur()"
+        />
+        <span class="field-error" *ngIf="titleError">{{ titleError }}</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Posted Date <span class="required">*</span></label>
+        <input
+          type="date"
+          class="form-input"
+          [class.input-error]="dateError"
+          [(ngModel)]="postedDate"
+          (input)="onTextInput()"
+          (blur)="onDateBlur()"
+        />
+        <span class="field-error" *ngIf="dateError">{{ dateError }}</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Title Color</label>
+          <div class="color-input-wrapper">
+            <input type="color" class="color-swatch" [value]="titleColor" (input)="titleColor = $any($event.target).value; onTextInput()" />
+            <input type="text" class="form-input color-text" [value]="titleColor" (input)="titleColor = $any($event.target).value; onTextInput()" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Text Color</label>
+          <div class="color-input-wrapper">
+            <input type="color" class="color-swatch" [value]="textColor" (input)="onTextColorSwatchChange($any($event.target).value)" />
+            <input type="text" class="form-input color-text" [value]="textColorText" (input)="onTextColorTextChange($any($event.target).value)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="flex: 1; display: flex; flex-direction: column;">
+        <label class="form-label">Body Content <span class="required">*</span></label>
+        <quill-editor
+          class="quill-editor"
+          [class.input-error]="bodyError"
+          [(ngModel)]="bodyContent"
+          (ngModelChange)="onQuillContentChanged($event)"
+          (onEditorCreated)="onEditorCreated($event)"
+          (onBlur)="onBodyBlur()"
+          [modules]="quillConfig"
+          theme="snow"
+        ></quill-editor>
+        <span class="field-error" *ngIf="bodyError">{{ bodyError }}</span>
+      </div>
+    </div>
+
+    <div class="card preview-card">
+      <div class="preview-toolbar">
+        <div class="preview-title">Live Preview</div>
+      </div>
+
+      <div class="browser-window">
+        <div class="browser-header">
+          <div class="dot dot-close"></div>
+          <div class="dot dot-min"></div>
+          <div class="dot dot-max"></div>
+        </div>
+        <div class="browser-content">
+          <iframe class="preview-iframe" [attr.srcdoc]="previewHtml" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card dark-card">
+    <div class="dark-card-header">
+      <div class="code-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        Generated HTML
+      </div>
+      <div class="code-actions">
+        <button class="btn btn-dark-outline" type="button" (click)="copyCode()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy
+        </button>
+        <button class="btn btn-dark-outline" type="button" (click)="downloadCode()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download
+        </button>
+      </div>
+    </div>
+    <div class="dark-card-body">
+      <pre>{{ snippetHtml }}</pre>
+    </div>
+  </div>
+</div>
+
+<div class="toast" [class.show]="toastVisible">{{ toastMessage }}</div>
